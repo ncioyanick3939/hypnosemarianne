@@ -76,19 +76,154 @@
   sb.auth.getSession().then(function (r) { if ($('#newpw').hidden === false) return; if (r.data && r.data.session) start(); else showLogin(); });
 
   // ---------- Router ----------
-  var VIEWS = { termine: vTermine, kunden: vKunden, rechnungen: vRechnungen, einstellungen: vEinst };
+  var VIEWS = { start: vStart, planung: vPlanung, termine: vTermine, kunden: vKunden, rechnungen: vRechnungen, einstellungen: vEinst };
   function route() {
-    var k = (location.hash || '#termine').slice(1); if (!VIEWS[k]) k = 'termine';
+    var k = (location.hash || '#start').slice(1); if (!VIEWS[k]) k = 'start';
     document.querySelectorAll('#tabs a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + k); });
     VIEWS[k]();
   }
-  window.addEventListener('hashchange', function () { if (!$('#app').hidden && S.settings) route(); });
+  window.addEventListener('hashchange', function () { if (!$('#app').hidden && S.settings) { route(); window.scrollTo(0, 0); } });
   function refresh() { return loadAll().then(route).catch(fail); }
 
   // ---------- Dialog ----------
   function dialog(html, onMount) { var d = $('#dlg'); d.innerHTML = html; if (!d.open) d.showModal(); if (onMount) onMount(d); return d; }
   function closeDlg() { var d = $('#dlg'); if (d.open) d.close(); }
   $('#dlg').addEventListener('click', function (e) { if (e.target.id === 'dlg') closeDlg(); });
+
+
+  // ---------- Zeit-Helfer (Europe/Zurich) ----------
+  function zp(d) {
+    var p = {}; new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short' }).formatToParts(new Date(d)).forEach(function (x) { p[x.type] = x.value; });
+    return { ymd: p.year + '-' + p.month + '-' + p.day, h: +p.hour, m: +p.minute, hm: p.hour + ':' + p.minute, ym: p.year + '-' + p.month };
+  }
+  function addDays(ymd, n) { var d = new Date(ymd + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+  function dowOf(ymd) { return new Date(ymd + 'T12:00:00Z').getUTCDay(); }
+  function fLong(ymd) { return new Date(ymd + 'T12:00:00Z').toLocaleDateString('de-CH', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' }); }
+  function fShort(ymd) { return new Date(ymd + 'T12:00:00Z').toLocaleDateString('de-CH', { timeZone: 'UTC', day: 'numeric', month: 'numeric' }); }
+  function live(a) { return a.status !== 'abgesagt'; }
+  function apChip(a) { return '<span class="dot ' + a.status + '"></span><b>' + esc(zp(a.starts_at).hm) + '</b> ' + esc(apName(a)) + (a.service ? ' <span class="hint">· ' + esc(svcName(a.service) || '') + '</span>' : ''); }
+  function apLine(a) {
+    return '<li><button type="button" class="ap-line" data-open="' + a.id + '"><span class="when">' + esc(fShort(zp(a.starts_at).ymd)) + '<br><b>' + esc(zp(a.starts_at).hm) + '</b></span><span class="who"><strong>' + esc(apName(a)) + '</strong><small>' + esc(svcName(a.service) || a.topic || '') + '</small></span><span class="badge ' + a.status + '">' + STAT[a.status] + '</span></button></li>';
+  }
+  function apDetail(a) {
+    var act = '';
+    var past = new Date(a.starts_at) < new Date();
+    if (a.status === 'angefragt') act += '<button class="btn small primary" data-a="confirm" data-id="' + a.id + '">Bestätigen</button>';
+    if (a.status === 'bestaetigt' && past) act += '<button class="btn small ghost" data-a="done" data-id="' + a.id + '">Erledigt</button>';
+    if (apMail(a)) act += '<button class="btn small ghost" data-a="mail" data-id="' + a.id + '">E-Mail</button>';
+    if (!a.customer_id) act += '<button class="btn small ghost" data-a="link" data-id="' + a.id + '">Als Kunde speichern</button>';
+    if (a.status !== 'abgesagt') act += '<button class="btn small ghost" data-a="invoice" data-id="' + a.id + '">Rechnung</button>';
+    if (a.status !== 'abgesagt' && a.status !== 'erledigt') act += '<button class="btn small danger" data-a="cancel" data-id="' + a.id + '">Absagen</button>';
+    dialog('<h2>' + esc(apName(a)) + '</h2><p><span class="badge ' + a.status + '">' + STAT[a.status] + '</span> &nbsp;<strong>' + esc(fLong(zp(a.starts_at).ymd)) + ', ' + esc(zp(a.starts_at).hm) + ' Uhr</strong></p>' +
+      '<p class="hint">' + (a.service ? esc(svcName(a.service) || a.service) + ' · ' : '') + esc(a.minutes) + ' Min.</p>' +
+      '<p>' + (apMail(a) ? 'E-Mail: ' + esc(apMail(a)) + '<br>' : '') + (apPhone(a) ? 'Telefon: ' + esc(apPhone(a)) + '<br>' : '') + (a.topic ? 'Thema: ' + esc(a.topic) + '<br>' : '') + (a.note ? 'Notiz: ' + esc(a.note) : '') + '</p>' +
+      '<div class="dlg-actions">' + act + '<span class="sp"></span><button class="btn ghost small" type="button" data-close>Schliessen</button></div>', function (d) {
+      d.querySelector('[data-close]').onclick = closeDlg;
+      d.onclick = function (e) { var b = e.target.closest('button[data-a]'); if (b) { closeDlg(); apAction(b.dataset.a, b.dataset.id); } };
+    });
+  }
+  function bindOpen() { $('#view').addEventListener('click', function (e) { var b = e.target.closest('[data-open]'); if (b) { var a = apById(b.dataset.open); if (a) apDetail(a); } }); }
+
+  // ---------- Übersicht ----------
+  function vStart() {
+    var now = new Date(), nz = zp(now), today = nz.ymd;
+    var hr = nz.h, greet = hr < 11 ? 'Guten Morgen' : hr < 17 ? 'Guten Tag' : 'Guten Abend';
+    var name = ((S.settings && S.settings.person) || '').split(' ')[0] || '';
+    var weekStart = addDays(today, -((dowOf(today) + 6) % 7)), weekEnd = addDays(weekStart, 6);
+    var inWeek = S.appts.filter(function (a) { var y = zp(a.starts_at).ymd; return live(a) && y >= weekStart && y <= weekEnd; });
+    var requests = S.appts.filter(function (a) { return a.status === 'angefragt' && new Date(a.starts_at) >= now; });
+    var todayAp = S.appts.filter(function (a) { return live(a) && zp(a.starts_at).ymd === today; });
+    var upcoming = S.appts.filter(function (a) { return live(a) && new Date(a.starts_at) >= now && zp(a.starts_at).ymd !== today; }).slice(0, 6);
+    var paidMonth = S.invoices.filter(function (i) { return i.status === 'bezahlt' && (i.paid_on || '').slice(0, 7) === nz.ym; }).reduce(function (s, i) { return s + Number(i.total); }, 0);
+    var openInv = S.invoices.filter(function (i) { return i.status === 'offen'; });
+    var due = openInv.reduce(function (s, i) { return s + Number(i.total); }, 0);
+    var overdue = openInv.filter(function (i) { return i.due_on && i.due_on < today; });
+    var invApIds = {}; S.invoices.forEach(function (i) { if (i.appointment_id && i.status !== 'storniert') invApIds[i.appointment_id] = 1; });
+    var toInvoice = S.appts.filter(function (a) { return (a.status === 'erledigt' || a.status === 'bestaetigt') && new Date(a.starts_at) < now && !invApIds[a.id]; });
+    var toClose = S.appts.filter(function (a) { return a.status === 'bestaetigt' && new Date(a.starts_at) < now; });
+    // Umsatz der letzten 6 Monate
+    var months = [], y = +nz.ym.slice(0, 4), m = +nz.ym.slice(5);
+    for (var k = 5; k >= 0; k--) { var mm = m - k, yy = y; while (mm < 1) { mm += 12; yy--; } months.push(yy + '-' + String(mm).padStart(2, '0')); }
+    var sums = months.map(function (ym) { return S.invoices.filter(function (i) { return i.status === 'bezahlt' && (i.paid_on || '').slice(0, 7) === ym; }).reduce(function (s, i) { return s + Number(i.total); }, 0); });
+    var mx = Math.max.apply(null, sums.concat([1]));
+    var mname = function (ym) { return new Date(ym + '-15T12:00:00Z').toLocaleDateString('de-CH', { timeZone: 'UTC', month: 'short' }); };
+    var todos = [];
+    requests.forEach(function (a) { todos.push('<li><span class="t-ico warn">!</span><span class="t-txt"><strong>Anfrage von ' + esc(apName(a)) + '</strong><small>' + esc(fShort(zp(a.starts_at).ymd)) + ', ' + esc(zp(a.starts_at).hm) + ' Uhr</small></span><button class="btn small primary" data-a="confirm" data-id="' + a.id + '">Bestätigen</button></li>'); });
+    toClose.forEach(function (a) { todos.push('<li><span class="t-ico">✓</span><span class="t-txt"><strong>' + esc(apName(a)) + ' war da</strong><small>' + esc(fShort(zp(a.starts_at).ymd)) + ' · als erledigt markieren</small></span><button class="btn small ghost" data-a="done" data-id="' + a.id + '">Erledigt</button></li>'); });
+    toInvoice.forEach(function (a) { todos.push('<li><span class="t-ico">CHF</span><span class="t-txt"><strong>Rechnung für ' + esc(apName(a)) + '</strong><small>Termin vom ' + esc(fShort(zp(a.starts_at).ymd)) + ' noch ohne Rechnung</small></span><button class="btn small ghost" data-a="invoice" data-id="' + a.id + '">Erstellen</button></li>'); });
+    overdue.forEach(function (i) { todos.push('<li><span class="t-ico warn">⏰</span><span class="t-txt"><strong>Rechnung ' + esc(i.number) + ' überfällig</strong><small>CHF ' + money(i.total) + ' · fällig ' + esc(fDay(i.due_on)) + '</small></span><a class="btn small ghost" href="#rechnungen">Ansehen</a></li>'); });
+    $('#view').innerHTML =
+      '<div class="hello"><div><p class="eyebrow">' + esc(fLong(today)) + '</p><h1>' + greet + (name ? ', ' + esc(name) : '') + '</h1></div>' +
+      '<div class="quick"><button class="btn primary" id="q-ap">+ Termin</button><button class="btn ghost" id="q-c">+ Kunde</button><button class="btn ghost" id="q-i">+ Rechnung</button></div></div>' +
+      '<div class="kpis">' +
+      '<a class="kpi' + (requests.length ? ' hot' : '') + '" href="#termine" data-f="anfragen"><span>Neue Anfragen</span><b>' + requests.length + '</b><small>warten auf Bestätigung</small></a>' +
+      '<a class="kpi" href="#planung"><span>Diese Woche</span><b>' + inWeek.length + '</b><small>Termine</small></a>' +
+      '<a class="kpi" href="#rechnungen"><span>Bezahlt im ' + esc(mname(nz.ym)) + '</span><b>CHF ' + money(paidMonth) + '</b><small>Einnahmen dieses Monats</small></a>' +
+      '<a class="kpi' + (overdue.length ? ' hot' : '') + '" href="#rechnungen"><span>Offen</span><b>CHF ' + money(due) + '</b><small>' + openInv.length + ' Rechnung' + (openInv.length === 1 ? '' : 'en') + '</small></a>' +
+      '</div>' +
+      '<div class="grid2"><section class="panel"><h2>Heute</h2>' + (todayAp.length ? '<ul class="aplist">' + todayAp.map(apLine).join('') + '</ul>' : '<p class="empty">Heute stehen keine Termine an.</p>') +
+      '<h2 style="margin-top:22px">Als Nächstes</h2>' + (upcoming.length ? '<ul class="aplist">' + upcoming.map(apLine).join('') + '</ul>' : '<p class="empty">Keine weiteren Termine geplant.</p>') +
+      '<p><a href="#planung">Zur Wochenplanung →</a></p></section>' +
+      '<section class="panel"><h2>Zu erledigen</h2>' + (todos.length ? '<ul class="todos">' + todos.join('') + '</ul>' : '<p class="empty">Alles erledigt. Schön! ☀</p>') + '</section></div>' +
+      '<section class="panel"><h2>Einnahmen der letzten 6 Monate</h2><div class="bars" role="img" aria-label="Balkendiagramm der bezahlten Rechnungen pro Monat">' +
+      sums.map(function (v, i) { return '<div class="bar-col"><span class="bar-val">' + (v ? Math.round(v) : '') + '</span><i style="height:' + Math.max(4, Math.round(v / mx * 100)) + '%"></i><span class="bar-lbl">' + esc(mname(months[i])) + '</span></div>'; }).join('') +
+      '</div></section>';
+    $('#q-ap').onclick = function () { apDialog(); };
+    $('#q-c').onclick = function () { custDialog(); };
+    $('#q-i').onclick = function () { invDialog({}); };
+    $('#view').querySelectorAll('a.kpi[data-f]').forEach(function (a) { a.onclick = function () { apFilter = a.dataset.f; }; });
+    $('#view').onclick = function (e) {
+      var b = e.target.closest('button[data-a]'); if (b) { apAction(b.dataset.a, b.dataset.id); return; }
+      var o = e.target.closest('[data-open]'); if (o) { var a = apById(o.dataset.open); if (a) apDetail(a); }
+    };
+  }
+
+  // ---------- Planung (Wochenansicht) ----------
+  var weekOff = 0;
+  function vPlanung() {
+    var now = new Date(), today = zp(now).ymd;
+    var start = addDays(addDays(today, -((dowOf(today) + 6) % 7)), weekOff * 7), days = [];
+    for (var i = 0; i < 7; i++) days.push(addDays(start, i));
+    var hours = (S.settings && S.settings.hours) || {};
+    var weekAp = S.appts.filter(function (a) { var y = zp(a.starts_at).ymd; return live(a) && y >= days[0] && y <= days[6]; });
+    var hs = [];
+    Object.keys(hours).forEach(function (d) { (hours[d] || []).forEach(function (t) { hs.push(+t.slice(0, 2)); }); });
+    weekAp.forEach(function (a) { hs.push(zp(a.starts_at).h); });
+    var hmin = Math.min.apply(null, hs.concat([9])), hmax = Math.max.apply(null, hs.concat([16]));
+    hmin = Math.max(0, hmin - 1); hmax = Math.min(23, hmax + 1);
+    var head = '<div class="wk-h"></div>' + days.map(function (d) { return '<div class="wk-h' + (d === today ? ' today' : '') + '"><span>' + new Date(d + 'T12:00:00Z').toLocaleDateString('de-CH', { timeZone: 'UTC', weekday: 'short' }) + '</span><b>' + new Date(d + 'T12:00:00Z').getUTCDate() + '.</b></div>'; }).join('');
+    var body = '';
+    for (var h = hmin; h <= hmax; h++) {
+      body += '<div class="wk-t">' + String(h).padStart(2, '0') + ':00</div>';
+      days.forEach(function (d) {
+        var dw = dowOf(d), slots = (hours[dw] || []).filter(function (t) { return +t.slice(0, 2) === h; });
+        var aps = weekAp.filter(function (a) { var p = zp(a.starts_at); return p.ymd === d && p.h === h; });
+        var cell = aps.map(function (a) { return '<button type="button" class="chip ' + a.status + '" data-open="' + a.id + '" title="' + esc(apName(a)) + '">' + apChip(a) + '</button>'; }).join('');
+        if (!aps.length && slots.length) {
+          var t = slots[0], local = d + 'T' + t;
+          var isPast = new Date(local) < now;
+          cell = isPast ? '<span class="free past">frei</span>' : '<button type="button" class="free" data-new="' + local + '">frei · ' + t + '<i>+</i></button>';
+        }
+        body += '<div class="wk-c' + (slots.length ? ' open' : '') + (d === today ? ' today' : '') + '">' + cell + '</div>';
+      });
+    }
+    var label = new Date(days[0] + 'T12:00:00Z').toLocaleDateString('de-CH', { timeZone: 'UTC', day: 'numeric', month: 'long' }) + ' – ' + new Date(days[6] + 'T12:00:00Z').toLocaleDateString('de-CH', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+    var reqs = weekAp.filter(function (a) { return a.status === 'angefragt'; }).length;
+    $('#view').innerHTML =
+      '<div class="hello"><div><p class="eyebrow">Planung</p><h1>Wochenplan</h1></div><div class="quick"><button class="btn primary" id="w-new">+ Termin</button></div></div>' +
+      '<div class="toolbar"><button class="btn ghost small" id="w-prev" aria-label="Vorige Woche">‹</button><strong class="wk-title">' + esc(label) + '</strong><button class="btn ghost small" id="w-next" aria-label="Nächste Woche">›</button><button class="btn ghost small" id="w-today">Heute</button><span class="sp"></span>' +
+      '<span class="legend"><i class="dot bestaetigt"></i>bestätigt <i class="dot angefragt"></i>angefragt <i class="dot erledigt"></i>erledigt <i class="dot free"></i>frei buchbar</span></div>' +
+      '<p class="hint">' + weekAp.length + ' Termin' + (weekAp.length === 1 ? '' : 'e') + ' in dieser Woche' + (reqs ? ', davon ' + reqs + ' unbestätigt' : '') + '. Auf «frei» tippen, um direkt einen Termin einzutragen; auf einen Termin tippen für Details.</p>' +
+      '<div class="wk-scroll"><div class="wk" style="--rows:' + (hmax - hmin + 1) + '">' + head + body + '</div></div>';
+    $('#w-prev').onclick = function () { weekOff--; vPlanung(); };
+    $('#w-next').onclick = function () { weekOff++; vPlanung(); };
+    $('#w-today').onclick = function () { weekOff = 0; vPlanung(); };
+    $('#w-new').onclick = function () { apDialog(); };
+    $('#view').onclick = function (e) {
+      var n = e.target.closest('[data-new]'); if (n) { apDialog({ local: n.dataset.new }); return; }
+      var o = e.target.closest('[data-open]'); if (o) { var a = apById(o.dataset.open); if (a) apDetail(a); }
+    };
+  }
 
   // ---------- Termine ----------
   var apFilter = 'anstehend';
@@ -163,6 +298,7 @@
       '<div class="row2"><div><label for="a-d">Datum und Uhrzeit</label><input id="a-d" type="datetime-local" required></div><div><label for="a-t">Thema</label><input id="a-t"></div></div>' +
       '<label for="a-no">Notiz</label><input id="a-no"><div class="dlg-actions"><button class="btn primary" type="submit">Speichern</button><button class="btn ghost" type="button" data-close>Abbrechen</button></div></form>', function (d) {
       d.querySelector('[data-close]').onclick = closeDlg;
+      if (pre.local) $('#a-d').value = pre.local;
       d.querySelector('#f').onsubmit = function (e) {
         e.preventDefault();
         var cid = $('#a-c').value || null, name = $('#a-n').value.trim();
