@@ -8,12 +8,12 @@
 <meta name="theme-color" content="#F7F5EF">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="config.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="design.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 <header>
   <div class="wrap bar">
@@ -26,95 +26,176 @@
   </div>
 </header>
 <main id="inhalt">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 2 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+</defs></svg>
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Hypnose bei Stress, innerer Unruhe und persönlicher Entwicklung</p>
-      <h1>Hypnose in Freiburg: <em>mehr Ruhe</em> und Klarheit im Alltag</h1>
-      <p class="lead"><strong>Persönliche Begleitung mit Hypnose: achtsam, individuell und in Ihrem Tempo.</strong></p>
-      <p>Fühlen Sie sich häufig angespannt? Kreisen Ihre Gedanken, obwohl Sie eigentlich abschalten möchten? Oder wünschen Sie sich mehr Klarheit im Umgang mit einer persönlichen Herausforderung?</p>
-      <p>In der Praxis Soleil in Freiburg biete ich Ihnen einen geschützten Rahmen, um innezuhalten, Ihre eigenen Ressourcen zu erkunden und neue Perspektiven zu entwickeln. Wir besprechen gemeinsam Ihr Anliegen und klären, ob Hypnose für Ihr Ziel ein sinnvoller Weg sein kann.</p>
-      <p><strong>Sie müssen noch nicht genau wissen, was Sie verändern möchten.</strong> Wir beginnen mit einem Gespräch und schauen gemeinsam, was für Sie passt.</p>
-      <div class="btns"><a class="btn primary" href="termin.html">Erstgespräch vereinbaren</a><a class="btn ghost" href="hypnose.html">Hypnose verstehen</a></div>
-    </div>
-    <figure class="arch"><svg viewBox="0 0 400 500" role="img" aria-label="Aufgehende Sonne über sanften Hügeln"><defs><clipPath id="a"><path d="M0 500V200a200 200 0 0 1 400 0v300z"/></clipPath></defs>
-<g clip-path="url(#a)"><rect width="400" height="500" fill="#EAEDE3"/><g stroke="#7B8975" stroke-width="5" stroke-linecap="round"><line x1="200" y1="150.0" x2="200" y2="124.0" transform="rotate(0 200 250)"/><line x1="200" y1="150.0" x2="200" y2="136.0" transform="rotate(22 200 250)"/><line x1="200" y1="150.0" x2="200" y2="124.0" transform="rotate(45 200 250)"/><line x1="200" y1="150.0" x2="200" y2="136.0" transform="rotate(67 200 250)"/><line x1="200" y1="150.0" x2="200" y2="124.0" transform="rotate(90 200 250)"/><line x1="200" y1="150.0" x2="200" y2="136.0" transform="rotate(112 200 250)"/><line x1="200" y1="150.0" x2="200" y2="124.0" transform="rotate(135 200 250)"/><line x1="200" y1="150.0" x2="200" y2="136.0" transform="rotate(157 200 250)"/><line x1="200" y1="150.0" x2="200" y2="124.0" transform="rotate(180 200 250)"/><line x1="200" y1="150.0" x2="200" y2="136.0" transform="rotate(202 200 250)"/><line x1="200" y1="150.0" x2="200" y2="124.0" transform="rotate(225 200 250)"/><line x1="200" y1="150.0" x2="200" y2="136.0" transform="rotate(247 200 250)"/><line x1="200" y1="150.0" x2="200" y2="124.0" transform="rotate(270 200 250)"/><line x1="200" y1="150.0" x2="200" y2="136.0" transform="rotate(292 200 250)"/><line x1="200" y1="150.0" x2="200" y2="124.0" transform="rotate(315 200 250)"/><line x1="200" y1="150.0" x2="200" y2="136.0" transform="rotate(337 200 250)"/></g><circle cx="200" cy="250" r="82" fill="#7B8975"/><circle cx="200" cy="250" r="82" fill="none" stroke="#EAEDE3" stroke-width="0"/>
-<path d="M0 372C70 336 150 340 220 372S350 404 400 360V500H0z" fill="#A9B5A4"/><path d="M0 430C90 396 200 430 290 414S380 400 400 408V500H0z" fill="#7B8975"/><path d="M0 470C110 446 240 480 400 452V500H0z" fill="#263D34"/></g>
-<path d="M12 500V200a188 188 0 0 1 376 0v300" fill="none" stroke="#7B8975" stroke-width="1.5"/></svg></figure>
+<section class="hero2" aria-labelledby="h1">
+  <div class="hero-bg"><picture><source media="(max-width:700px)" srcset="img/hero-m.jpg"><img src="img/hero.jpg" alt="Sonnenaufgang über einem bewaldeten Bergtal, Lichtstrahlen fallen zwischen die Bäume" fetchpriority="high" id="hero-img"></picture></div>
+  <div class="hero-shade"></div><div class="hero-glow" id="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow hero-rise">Praxis Soleil · Freiburg</p>
+    <h1 id="h1"><span class="word" style="--i:0">Hypnose</span> <span class="word" style="--i:1">in</span> <span class="word" style="--i:2">Freiburg:</span> <em><span class="word" style="--i:0">mehr</span> <span class="word" style="--i:1">Ruhe</span></em> <span class="word" style="--i:0">und</span> <span class="word" style="--i:1">Klarheit</span> <span class="word" style="--i:2">im</span> <span class="word" style="--i:3">Alltag</span></h1>
+    <p class="lead hero-rise" style="animation-delay:.9s">Persönliche Begleitung mit Hypnose: achtsam, individuell und in Ihrem Tempo. Sie müssen noch nicht genau wissen, was Sie verändern möchten. Wir beginnen mit einem Gespräch.</p>
+    <div class="btns hero-rise" style="animation-delay:1.1s"><a class="btn gold" href="termin.html">Erstgespräch vereinbaren</a><a class="btn ghost" href="#ruhe">Kurz durchatmen</a></div>
+    <ul class="chips hero-rise" style="animation-delay:1.3s">
+      <li><svg class="" aria-hidden="true"><use href="#i-heart"/></svg>Persönlich &amp; achtsam</li><li><svg class="" aria-hidden="true"><use href="#i-clock"/></svg>Erstgespräch 30 Min. kostenlos</li><li><svg class="" aria-hidden="true"><use href="#i-cal"/></svg>Freitag &amp; Samstag</li><li><svg class="" aria-hidden="true"><use href="#i-pin"/></svg>Kleinschönberg, Freiburg</li>
+    </ul>
   </div>
+  <a class="scroll-cue" href="#start" aria-label="Nach unten scrollen"><svg class="" aria-hidden="true"><use href="#i-down"/></svg></a>
 </section>
 
-<div class="photo-band" role="img" aria-label="Sonnenaufgang über einem Bergtal"></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>Ruhe finden</span><span>Klarheit gewinnen</span><span>Kraft schöpfen</span><span>Durchatmen</span><span>Neue Wege gehen</span><span>Ankommen</span><span>Vertrauen spüren</span><span>Den Tag leichter nehmen</span><span>Ruhe finden</span><span>Klarheit gewinnen</span><span>Kraft schöpfen</span><span>Durchatmen</span><span>Neue Wege gehen</span><span>Ankommen</span><span>Vertrauen spüren</span><span>Den Tag leichter nehmen</span>
+</div></div>
 
-<section>
-  <div class="wrap">
-    <p class="kicker">Ihr Rahmen</p>
-    <h2>Was Sie bei mir erwartet</h2>
-    <ul class="pillars four">
-      <li><h3>Persönliche Begleitung</h3><p>Ihre Situation und Ihre Ziele stehen im Mittelpunkt.</p></li>
-      <li><h3>Ein verständlicher Ablauf</h3><p>Ich erkläre Ihnen die einzelnen Schritte und beantworte Ihre Fragen.</p></li>
-      <li><h3>Ihr eigenes Tempo</h3><p>Sie entscheiden mit, was sich für Sie stimmig anfühlt.</p></li>
-      <li><h3>Ein transparenter Rahmen</h3><p>Vor Beginn klären wir Ablauf, Dauer und Kosten.</p></li>
-    </ul>
+<section id="start">
+  <div class="wrap intro">
+    <figure class="portrait2 reveal"><div class="frame-photo" data-portrait></div>
+      <div class="sticker" aria-hidden="true"><svg class="ring" viewBox="0 0 128 128"><defs><path id="circ" d="M64 64m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs><text><textPath href="#circ">Hypnose · Coaching · Ruhe · </textPath></text></svg><svg class="sun"><use href="#i-sun"/></svg></div>
+    </figure>
+    <div>
+      <p class="kicker reveal">Schön, dass Sie da sind</p>
+      <h2 class="reveal">Ein geschützter Raum, um innezuhalten</h2>
+      <p class="reveal">Fühlen Sie sich häufig angespannt? Kreisen Ihre Gedanken, obwohl Sie eigentlich abschalten möchten? Oder wünschen Sie sich mehr Klarheit im Umgang mit einer persönlichen Herausforderung?</p>
+      <p class="reveal">In der Praxis Soleil biete ich Ihnen einen geschützten Rahmen, um innezuhalten, Ihre eigenen Ressourcen zu erkunden und neue Perspektiven zu entwickeln. Wir besprechen gemeinsam Ihr Anliegen und klären, ob Hypnose für Ihr Ziel ein sinnvoller Weg sein kann.</p>
+      <p class="callout reveal"><strong>Ich bin Marianne Kaeser</strong>, diplomierte Hypnosetherapeutin, Erwachsenenbildnerin HF und Pädagogin. <a href="ueber-mich.html">Mehr über mich</a></p>
+    </div>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap">
-    <p class="kicker">Angebot</p>
-    <h2>Wobei ich Sie begleite</h2>
-    <ul class="pillars">
-      <li><h3>Stress</h3><p>Abstand gewinnen und wieder tiefer durchatmen, wenn der Alltag viel verlangt.</p></li>
-      <li><h3>Innere Unruhe</h3><p>Gedanken beruhigen und Ruhe spüren, auch dann, wenn es still werden soll.</p></li>
-      <li><h3>Persönliche Entwicklung</h3><p>Ziele klären, Selbstvertrauen stärken und neue Wege ausprobieren.</p></li>
+    <p class="kicker reveal">Ihr Rahmen</p>
+    <h2 class="reveal">Was Sie bei mir erwartet</h2>
+    <ul class="cards4">
+      <li class="card reveal" style="--d:0s"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><h3>Persönliche Begleitung</h3><p>Ihre Situation und Ihre Ziele stehen im Mittelpunkt.</p></li>
+      <li class="card reveal" style="--d:.1s"><svg class="ico" aria-hidden="true"><use href="#i-route"/></svg><h3>Ein verständlicher Ablauf</h3><p>Ich erkläre Ihnen die einzelnen Schritte und beantworte Ihre Fragen.</p></li>
+      <li class="card reveal" style="--d:.2s"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><h3>Ihr eigenes Tempo</h3><p>Sie entscheiden mit, was sich für Sie stimmig anfühlt.</p></li>
+      <li class="card reveal" style="--d:.3s"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><h3>Ein transparenter Rahmen</h3><p>Vor Beginn klären wir Ablauf, Dauer und Kosten.</p></li>
     </ul>
-    <p class="more"><a href="angebot.html">Zum Angebot und zu den Preisen</a></p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <p class="kicker">Ablauf</p>
-    <h2>Wie läuft eine Hypnosesitzung ab?</h2>
-    <ol class="steps">
-      <li><h3>Ankommen und kennenlernen</h3><p>Wir sprechen über Ihr Anliegen, Ihre Erwartungen und offene Fragen. Gemeinsam legen wir fest, worauf wir den Fokus richten möchten.</p></li>
-      <li><h3>Hypnose und innere Aufmerksamkeit</h3><p>Ich begleite Sie durch eine auf Ihr Anliegen abgestimmte Sitzung. Sie bleiben ansprechbar und können jederzeit Rückmeldung geben oder eine Pause wünschen.</p></li>
-      <li><h3>Nachbesprechen und nächste Schritte</h3><p>Anschliessend nehmen wir uns Zeit, Ihre Erfahrungen zu besprechen und mögliche nächste Schritte zu klären.</p></li>
-    </ol>
-    <p class="more"><a href="hypnose.html">Hypnose verstehen</a></p>
+    <p class="kicker reveal">Angebot</p>
+    <h2 class="reveal">Wobei ich Sie begleite</h2>
+    <div class="photo-cards">
+      <article class="pcard reveal" style="--d:0s"><img src="img/wald.jpg" alt="" loading="lazy"><div class="in"><svg class="ico" aria-hidden="true"><use href="#i-wind"/></svg><h3>Stress</h3><p>Abstand gewinnen und wieder tiefer durchatmen, wenn der Alltag viel verlangt.</p></div></article>
+      <article class="pcard reveal" style="--d:.12s"><img src="img/sonne.jpg" alt="" loading="lazy"><div class="in"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><h3>Innere Unruhe</h3><p>Gedanken beruhigen und Ruhe spüren, auch dann, wenn es still werden soll.</p></div></article>
+      <article class="pcard reveal" style="--d:.24s"><img src="img/fels.jpg" alt="" loading="lazy"><div class="in"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg><h3>Persönliche Entwicklung</h3><p>Ziele klären, Selbstvertrauen stärken und neue Wege ausprobieren.</p></div></article>
+    </div>
+    <p class="more reveal"><a href="angebot.html">Zum Angebot und zu den Preisen</a></p>
   </div>
 </section>
 
-<div class="banner-wrap"><svg class="banner" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Sonne geht über sanften Hügeln auf"><rect width="1200" height="260" fill="#E3E8DB"/><circle cx="840" cy="150" r="128" fill="#C9D0C3" opacity=".55"/><circle cx="840" cy="150" r="88" fill="#A8B3A1" opacity=".7"/><circle cx="840" cy="150" r="58" fill="#7B8975"/><path d="M0 170C150 140 280 150 420 176S700 214 860 182 1090 140 1200 160V260H0z" fill="#A9B5A4"/><path d="M0 214C170 184 330 220 520 214S860 188 1010 206 1150 214 1200 200V260H0z" fill="#7B8975"/><path d="M0 244C220 226 420 250 640 244S1000 228 1200 242V260H0z" fill="#263D34"/></svg></div>
+<section class="calm" id="ruhe">
+  <div class="wrap">
+    <p class="kicker reveal">Ruhe-Ecke zum Ausprobieren</p>
+    <h2 class="reveal">Nehmen Sie sich eine Minute</h2>
+    <p class="sub reveal">Drei kleine Spielereien, einfach so. Atmen Sie mit, lassen Sie den Tag an sich vorüberziehen oder schauen Sie, wie Sie heute unterwegs sind.</p>
+    <div class="tabs reveal" role="tablist" aria-label="Ruhe-Ecke">
+      <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1" type="button"><svg class="" aria-hidden="true"><use href="#i-wind"/></svg>Atem-Kreis</button>
+      <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" type="button" tabindex="-1"><svg class="" aria-hidden="true"><use href="#i-sun"/></svg>Sonnenlauf</button>
+      <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3" type="button" tabindex="-1"><svg class="" aria-hidden="true"><use href="#i-heart"/></svg>Wie geht es mir heute?</button>
+    </div>
+
+    <div class="panel reveal" id="p1" role="tabpanel" aria-labelledby="t1">
+      <div class="breath">
+        <div class="orb-wrap"><div class="orb-ring" aria-hidden="true"></div><div class="orb" id="orb" aria-live="polite"><div><b id="orb-txt">Bereit?</b><small id="orb-sub">Tippen zum Start</small></div></div></div>
+        <div>
+          <h3>Atmen Sie mit der Sonne</h3>
+          <p>Die Sonne wächst beim Einatmen und wird beim Ausatmen wieder kleiner. Vier Sekunden ein, sechs Sekunden aus. Ein paar Runden genügen.</p>
+          <p class="tiny">Eine einfache Entspannungsübung für zwischendurch, kein Ersatz für eine Behandlung. Bei Schwindel oder Unwohlsein einfach normal weiteratmen.</p>
+          <div class="b-meta"><button class="btn primary" id="breath-btn" type="button">Starten</button><div class="dots" id="dots" aria-label="Runden"><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel reveal" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <div class="sky-box">
+        <svg id="sky-svg" viewBox="0 0 640 400" role="img" aria-label="Landschaft, deren Himmel sich mit dem Schieberegler vom Morgen zum Abend verändert">
+          <defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop id="s0" offset="0" stop-color="#7ea6d8"/><stop id="s1" offset="1" stop-color="#f6c79a"/></linearGradient>
+            <radialGradient id="glow"><stop offset="0" stop-color="#fff3c9" stop-opacity=".95"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs>
+          <rect width="640" height="400" fill="url(#skyg)"/>
+          <g id="stars" opacity="0" fill="#fff"><circle cx="70" cy="50" r="1.6"/><circle cx="160" cy="90" r="1.2"/><circle cx="260" cy="40" r="1.8"/><circle cx="360" cy="80" r="1.3"/><circle cx="470" cy="45" r="1.7"/><circle cx="560" cy="95" r="1.2"/><circle cx="610" cy="35" r="1.5"/><circle cx="110" cy="130" r="1"/><circle cx="420" cy="130" r="1.1"/></g>
+          <g id="sun-g"><circle id="sun-glow" r="95" fill="url(#glow)"/><circle id="sun-c" r="32" fill="#ffe29a"/></g>
+          <g id="cloud" fill="#fff" opacity=".75"><ellipse cx="120" cy="90" rx="44" ry="13"/><ellipse cx="150" cy="80" rx="30" ry="12"/><ellipse cx="470" cy="60" rx="50" ry="14"/><ellipse cx="500" cy="50" rx="30" ry="11"/></g>
+          <path id="hill3" d="M0 270 Q120 200 240 250 T500 230 T640 260 V400 H0Z" fill="#8a9c86"/>
+          <path id="hill2" d="M0 310 Q160 240 320 300 T640 290 V400 H0Z" fill="#5f7a64"/>
+          <path id="hill1" d="M0 350 Q200 300 400 345 T640 330 V400 H0Z" fill="#263D34"/>
+          <g fill="#1a2b24"><path d="M70 345l14-46 14 46zM102 350l10-34 10 34zM540 335l12-40 12 40zM566 340l9-28 9 28z"/></g>
+        </svg>
+        <div class="sky-ctl">
+          <h3>Der Tag zieht vorüber</h3>
+          <p>Schieben Sie den Regler und schauen Sie zu, wie die Sonne ihren Bogen zieht.</p>
+          <label for="sky-range" class="sr">Tageszeit</label>
+          <input type="range" id="sky-range" min="0" max="100" value="12" aria-describedby="sky-cap">
+          <p class="sky-cap" id="sky-cap" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel reveal" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+      <h3 style="font-size:clamp(30px,3.4vw,42px);margin-bottom:6px">Wie sind Sie heute unterwegs?</h3>
+      <p style="margin:0;color:#43453f">Tippen Sie auf die Sonne, die am besten passt. Das bleibt ganz bei Ihnen auf dieser Seite.</p>
+      <ul class="moods" id="moods"></ul>
+      <div class="mood-out" id="mood-out" hidden><p id="mood-msg"></p><div class="btns"><a class="btn gold" id="mood-link" href="termin.html">Gespräch vereinbaren</a><a class="btn ghost light" href="angebot.html">Angebot ansehen</a></div></div>
+      <p class="tiny">Ein kleines Gedankenspiel zur Selbstwahrnehmung, keine Diagnose und keine Beratung.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker reveal">Ablauf</p>
+    <h2 class="reveal">Wie läuft eine Hypnosesitzung ab?</h2>
+    <ol class="journey">
+      <li class="reveal" style="--d:0s"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><h3>Ankommen und kennenlernen</h3><p>Wir sprechen über Ihr Anliegen, Ihre Erwartungen und offene Fragen. Gemeinsam legen wir fest, worauf wir den Fokus richten möchten.</p></li>
+      <li class="reveal" style="--d:.12s"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><h3>Hypnose und innere Aufmerksamkeit</h3><p>Ich begleite Sie durch eine auf Ihr Anliegen abgestimmte Sitzung. Sie bleiben ansprechbar und können jederzeit Rückmeldung geben oder eine Pause wünschen.</p></li>
+      <li class="reveal" style="--d:.24s"><svg class="ico" aria-hidden="true"><use href="#i-target"/></svg><h3>Nachbesprechen und nächste Schritte</h3><p>Anschliessend nehmen wir uns Zeit, Ihre Erfahrungen zu besprechen und mögliche nächste Schritte zu klären.</p></li>
+    </ol>
+    <p class="more reveal" style="text-align:center"><a href="hypnose.html">Hypnose verstehen</a></p>
+  </div>
+</section>
+
+<section class="quote-band" aria-label="Leitgedanke">
+  <img src="img/himmel.jpg" alt="" loading="lazy" data-parallax>
+  <div class="reveal"><blockquote>Die Sonne geht jeden Morgen neu auf. Und Sie dürfen es auch.</blockquote><cite>Praxis Soleil</cite></div>
+</section>
 
 <section>
   <div class="wrap two">
-    <figure class="portrait" data-portrait><svg viewBox="0 0 300 360" role="img" aria-label="Aufgehende Sonne"><defs><clipPath id="m"><path d="M0 360V150a150 150 0 0 1 300 0v210z"/></clipPath></defs><g clip-path="url(#m)"><rect width="300" height="360" fill="#E3E8DB"/><g stroke="#7B8975" stroke-width="4" stroke-linecap="round"><line x1="150" y1="108.0" x2="150" y2="88.0" transform="rotate(0 150 190)"/><line x1="150" y1="108.0" x2="150" y2="98.0" transform="rotate(30 150 190)"/><line x1="150" y1="108.0" x2="150" y2="88.0" transform="rotate(60 150 190)"/><line x1="150" y1="108.0" x2="150" y2="98.0" transform="rotate(90 150 190)"/><line x1="150" y1="108.0" x2="150" y2="88.0" transform="rotate(120 150 190)"/><line x1="150" y1="108.0" x2="150" y2="98.0" transform="rotate(150 150 190)"/><line x1="150" y1="108.0" x2="150" y2="88.0" transform="rotate(180 150 190)"/><line x1="150" y1="108.0" x2="150" y2="98.0" transform="rotate(210 150 190)"/><line x1="150" y1="108.0" x2="150" y2="88.0" transform="rotate(240 150 190)"/><line x1="150" y1="108.0" x2="150" y2="98.0" transform="rotate(270 150 190)"/><line x1="150" y1="108.0" x2="150" y2="88.0" transform="rotate(300 150 190)"/><line x1="150" y1="108.0" x2="150" y2="98.0" transform="rotate(330 150 190)"/></g><circle cx="150" cy="190" r="62" fill="#7B8975"/><path d="M0 250C60 224 130 232 190 254S270 262 300 244V360H0z" fill="#A9B5A4"/><path d="M0 300C80 276 170 306 300 284V360H0z" fill="#7B8975"/><path d="M0 338C100 322 200 346 300 330V360H0z" fill="#263D34"/></g></svg></figure>
     <div>
-      <p class="kicker">Über die Praxis</p>
-      <h2>Lernen Sie mich kennen</h2>
-      <p>Ich bin Marianne Kaeser, diplomierte Hypnosetherapeutin, Erwachsenenbildnerin HF und Pädagogin. In der Praxis Soleil begleite ich Menschen mit einer persönlichen, achtsamen Arbeitsweise.</p>
-      <p>Mir ist wichtig, dass Sie sich ernst genommen fühlen, Ihre Fragen stellen können und wissen, was Sie erwartet. Vertrauen und eine offene Kommunikation bilden für mich die Grundlage unserer Zusammenarbeit.</p>
-      <p class="more"><a href="ueber-mich.html">Mehr über mich und meine Ausbildung erfahren</a></p>
+      <p class="kicker reveal">Fragen</p>
+      <h2 class="reveal">Häufige Fragen</h2>
+      <p class="reveal" style="color:#43453f">Noch etwas offen? Schreiben Sie mir oder rufen Sie an. Ich nehme mir gern Zeit.</p>
+      <p class="more reveal"><a href="hypnose.html#fragen">Alle Fragen ansehen</a></p>
+      <div class="btns reveal" style="margin-top:24px"><a class="btn primary" href="kontakt.html">Nachricht schreiben</a></div>
     </div>
-  </div>
-</section>
-
-<section class="alt">
-  <div class="wrap">
-    <p class="kicker">Fragen</p>
-    <h2>Häufige Fragen</h2>
-    <div class="faq">
+    <div class="faq reveal">
       <details><summary>Verliere ich bei der Hypnose die Kontrolle?</summary><p>Nein. Sie bleiben die ganze Zeit bei Bewusstsein, hören, was gesagt wird, und können jederzeit selbst die Augen öffnen und die Sitzung beenden.</p></details>
       <details><summary>Kann jede Person hypnotisiert werden?</summary><p>Menschen erleben Hypnose unterschiedlich. Offenheit und Vertrauen helfen. Im Kennenlerngespräch klären wir, ob das Vorgehen zu Ihnen und Ihrem Anliegen passt.</p></details>
       <details><summary>Wie viele Sitzungen sind nötig?</summary><p>Das ist von Mensch zu Mensch verschieden und hängt von Ihrem Anliegen ab. Wir besprechen es gemeinsam und entscheiden Schritt für Schritt.</p></details>
       <details><summary>Ersetzt Hypnose eine ärztliche Behandlung?</summary><p>Nein. Hypnose ist eine Unterstützung und ersetzt keine ärztliche oder psychotherapeutische Behandlung. Bei medizinischen Beschwerden klären Sie diese bitte zuerst ärztlich ab.</p></details>
     </div>
-    <p class="more"><a href="hypnose.html#fragen">Alle Fragen ansehen</a></p>
   </div>
 </section>
-<section class="cta-band"><div class="wrap"><div><h2>Ihr erster Schritt</h2><p>Sie sind unsicher, ob Hypnose zu Ihrem Anliegen passt? Das müssen Sie nicht im Voraus entscheiden. In einem ersten Gespräch können wir Ihre Fragen klären und gemeinsam schauen, ob eine Sitzung sinnvoll ist.</p><p style="font-size:.9rem;opacity:.85">Hypnose ist kein Allheilmittel und garantiert keine bestimmten Ergebnisse. Sie ersetzt keine notwendige medizinische oder psychotherapeutische Behandlung.</p></div><div class="btns"><a class="btn primary light" href="termin.html">Termin anfragen</a><a class="btn ghost light" href="kontakt.html">Unverbindlich informieren</a></div></div></section>
+<section class="cta-band"><div class="wrap"><div><h2>Ihr erster Schritt</h2><p>Sie sind unsicher, ob Hypnose zu Ihrem Anliegen passt? Das müssen Sie nicht im Voraus entscheiden. In einem ersten Gespräch (30 Minuten, kostenlos) können wir Ihre Fragen klären und gemeinsam schauen, ob eine Sitzung sinnvoll ist.</p><p style="font-size:.9rem;opacity:.85">Hypnose ist kein Allheilmittel und garantiert keine bestimmten Ergebnisse. Sie ersetzt keine notwendige medizinische oder psychotherapeutische Behandlung.</p></div><div class="btns"><a class="btn primary light" href="termin.html">Termin anfragen</a><a class="btn ghost light" href="kontakt.html">Unverbindlich informieren</a></div></div></section>
 </main>
 <footer>
   <div class="wrap foot-grid">
@@ -138,5 +219,6 @@
   </div>
 </footer>
 <script src="site.js"></script>
+<script src="design.js"></script>
 </body>
 </html>
